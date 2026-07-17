@@ -102,7 +102,6 @@ static void setup_i2s() {
   i2s_zero_dma_buffer(I2S_PORT);
 }
 
-// То, что у тебя сработало: берём 16 бит из MSB (верхняя половина слова)
 static inline int16_t s32_to_s16_msb(int32_t s32) {
   return (int16_t)(s32 >> 16);
 }
@@ -139,7 +138,7 @@ void setup() {
   Serial.print(RECORD_SEC);
   Serial.println(" sec...");
 
-  // DC removal на RIGHT канале
+  // DC removal on RIGHT channel
   int32_t dcR = 0;
 
   while (written < target_bytes) {
@@ -147,7 +146,7 @@ void setup() {
     if (br < 8) continue;
 
     for (size_t i = 0; i + 7 < br && written < target_bytes; i += 8) {
-      // RIGHT slot = второй 32-bit в паре [L][R]
+      // RIGHT slot = 2nd 32-bit in pair [L][R]
       int32_t sR = *(int32_t*)(buf + i + 4);
 
       // DC remove
